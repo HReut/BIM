@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArcStr.Core/ArcStr.Core.csproj" />
+    <Project Path="src/ArcStr.Revit/ArcStr.Revit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArcStr.Core.Tests/ArcStr.Core.Tests.csproj" />
+  </Folder>
+</Solution>

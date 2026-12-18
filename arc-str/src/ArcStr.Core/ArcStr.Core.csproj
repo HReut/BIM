@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- No Revit dependency: everything here is testable without Revit. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ArcStr.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

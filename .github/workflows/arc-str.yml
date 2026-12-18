@@ -1,0 +1,46 @@
+name: arc-str
+
+on:
+  push:
+    paths: ['arc-str/**', '.github/workflows/arc-str.yml']
+  pull_request:
+    paths: ['arc-str/**', '.github/workflows/arc-str.yml']
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: arc-str
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Test Core
+        run: dotnet test tests/ArcStr.Core.Tests -c Release
+
+      - name: Build for Revit 2026
+        run: dotnet build src/ArcStr.Revit -c Release -p:RevitVersion=2026
+
+      - name: Build for Revit 2027
+        run: dotnet build src/ArcStr.Revit -c Release -p:RevitVersion=2027
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $pkg = 'out/ArcStr'
+          New-Item -ItemType Directory -Force $pkg | Out-Null
+          foreach ($v in '2026', '2027') {
+            Copy-Item -Recurse "src/ArcStr.Revit/bin/$v/Release" "$pkg/$v"
+          }
+          Copy-Item deploy/ArcStr.addin, deploy/install.ps1, deploy/uninstall.ps1 $pkg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArcStr-${{ github.sha }}
+          path: arc-str/out/ArcStr

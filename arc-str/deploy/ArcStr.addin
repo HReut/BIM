@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied by install.ps1 to %AppData%\Autodesk\Revit\Addins\<version>\ -->
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>ARC-STR Coordination</Name>
+    <Assembly>ArcStr\ArcStr.Revit.dll</Assembly>
+    <AddInId>1F955764-7DE4-4FC1-9BC0-33583E2BFC9E</AddInId>
+    <FullClassName>ArcStr.Revit.App</FullClassName>
+    <VendorId>WXG</VendorId>
+    <VendorDescription>ARC/STR coordination checks</VendorDescription>
+  </AddIn>
+</RevitAddIns>
